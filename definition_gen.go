@@ -4,7 +4,6 @@ package externalcalls
 
 import (
 	"webtyp.com/model"
-	"webtyp.com/orm"
 	"webtyp.com/time"
 )
 
@@ -110,19 +109,3 @@ var QueuedCall_ = struct {
 	UpdatedAt: "updated_at",
 }
 
-func ReadOneQueuedCall(qb *orm.QB, model *QueuedCall) (*QueuedCall, error) {
-	err := qb.ReadOne()
-	if err != nil {
-		return nil, err
-	}
-	return model, nil
-}
-
-func ReadAllQueuedCall(qb *orm.QB) (QueuedCallList, error) {
-	var results QueuedCallList
-	err := qb.ReadAll(
-		func() model.Model { return &QueuedCall{} },
-		func(m model.Model) { results = append(results, m.(*QueuedCall)) },
-	)
-	return results, err
-}

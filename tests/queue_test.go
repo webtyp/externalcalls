@@ -68,11 +68,10 @@ func (f *fixture) addMode(call string, mode model.ExternalCallMode) string {
 func (f *fixture) row(id string) externalcalls.QueuedCall {
 	f.t.Helper()
 	model := &externalcalls.QueuedCall{}
-	row, err := externalcalls.ReadOneQueuedCall(f.db.Query(model).Where(externalcalls.QueuedCall_.Id).Eq(id), model)
-	if err != nil {
+	if err := f.db.Query(model).Where(externalcalls.QueuedCall_.Id).Eq(id).ReadOne(); err != nil {
 		f.t.Fatalf("read %s: %v", id, err)
 	}
-	return *row
+	return *model
 }
 
 func TestQueue_AddStoresAQueuedCall(t *testing.T) {

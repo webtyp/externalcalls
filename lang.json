@@ -1,104 +1,14 @@
 {
-  "languages": [
-    "es",
-    "zh",
-    "hi",
-    "ar",
-    "pt",
-    "fr",
-    "de",
-    "ru"
-  ],
+  "languages": ["es", "zh", "hi", "ar", "pt", "fr", "de", "ru"],
   "keys": {
-    "attempts": [
-      "intentos",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "call": [
-      "llamada",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "entity": [
-      "entidad",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "last error": [
-      "último error",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "mode": [
-      "modo",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "module": [
-      "módulo",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "next attempt at": [
-      "próximo intento en",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "record id": [
-      "id del registro",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ],
-    "state": [
-      "estado",
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
-      ""
-    ]
+    "attempts": ["intentos", "尝试次数", "प्रयास", "المحاولات", "tentativas", "tentatives", "Versuche", "попытки"],
+    "call": ["llamada", "调用", "कॉल", "الاستدعاء", "chamada", "appel", "Aufruf", "вызов"],
+    "entity": ["entidad", "实体", "इकाई", "الكيان", "entidade", "entité", "Entität", "сущность"],
+    "last error": ["último error", "最后错误", "अंतिम त्रुटि", "آخر خطأ", "último erro", "dernière erreur", "letzter Fehler", "последняя ошибка"],
+    "mode": ["modo", "模式", "मोड", "الوضع", "modo", "mode", "Modus", "режим"],
+    "module": ["módulo", "模块", "मॉड्यूल", "الوحدة", "módulo", "module", "Modul", "модуль"],
+    "next attempt at": ["próximo intento en", "下次尝试时间", "अगला प्रयास", "المحاولة التالية في", "próxima tentativa em", "prochaine tentative à", "nächster Versuch um", "следующая попытка в"],
+    "record id": ["id del registro", "记录 ID", "रिकॉर्ड id", "معرّف السجل", "id do registro", "id de l'enregistrement", "Datensatz-ID", "id записи"],
+    "state": ["estado", "状态", "स्थिति", "الحالة", "estado", "état", "Status", "состояние"]
   }
 }

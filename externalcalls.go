@@ -128,7 +128,8 @@ func (q *Queue) ListDue(limit int) ([]QueuedCall, error) {
 		Where(QueuedCall_.NextAttemptAt).Lte(int64(q.now())).
 		OrderBy(QueuedCall_.NextAttemptAt).Asc().
 		Limit(limit)
-	list, err := ReadAllQueuedCall(query)
+	var list QueuedCallList
+	err := query.ReadList(&list)
 	if err != nil {
 		return nil, err
 	}
@@ -233,7 +234,7 @@ func (q *Queue) settle(row *QueuedCall, state State, reason string) error {
 // queued reads a call by id and refuses one that is not queued.
 func (q *Queue) queued(id string) (*QueuedCall, error) {
 	row := &QueuedCall{}
-	_, err := ReadOneQueuedCall(q.db.Query(row).Where(QueuedCall_.Id).Eq(id), row)
+	err := q.db.Query(row).Where(QueuedCall_.Id).Eq(id).ReadOne()
 	if err != nil {
 		if orm.IsNotFound(err) {
 			return nil, ErrCallNotFound
